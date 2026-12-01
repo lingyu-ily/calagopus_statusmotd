@@ -1,0 +1,22 @@
+services:
+  statusmotd:
+    build:
+      context: ../agent
+    image: ilygfs/statusmotd-agent:1.0.0
+    container_name: ilygfs-statusmotd
+    restart: unless-stopped
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    volumes:
+      # Match this source path to the Wings config bind used by your Heavy AIO stack.
+      - ./data/wings/config.yml:/etc/calagopus-wings/config.yml:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    environment:
+      STATUSMOTD_POLL_INTERVAL: 2s
+      STATUSMOTD_PROBE_INTERVAL: 1s
+      STATUSMOTD_SNAPSHOT_MAX_AGE: 5m
+      STATUSMOTD_STOP_GRACE: 4s
+    stop_grace_period: 15s
+

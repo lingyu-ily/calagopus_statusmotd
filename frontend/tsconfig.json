@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "moduleResolution": "bundler",
+    "module": "esnext",
+    "target": "esnext",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "strict": true,
+    "paths": { "@/*": ["../../../frontend/src/*"] },
+    "types": ["node", "react", "react-dom", "../../../frontend/src/vite-env.d.ts"],
+    "skipLibCheck": true
+  },
+  "include": ["src"]
+}
